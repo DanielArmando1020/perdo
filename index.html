@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #171827, #30243d, #171827);
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 440px;
+    text-align: center;
+    padding: 30px;
+    animation: appear 1.2s ease;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+p {
+    color: #d5cbdc;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: #d9a4c5;
+    color: #241729;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #f0c3dc;
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    animation: appear .8s ease;
+}
+
+.heart {
+    font-size: 42px;
+    margin-bottom: 22px;
+    animation: pulse 1.8s infinite;
+}
+
+.line {
+    width: 55px;
+    height: 3px;
+    background: #d9a4c5;
+    margin: 20px auto;
+    border-radius: 5px;
+}
+
+.small {
+    font-size: 13px;
+    color: #a99bad;
+    margin-top: 30px;
+}
+
+.particle {
+    position: absolute;
+    color: #e8b8d5;
+    opacity: .5;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+
+@keyframes float {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(180deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="first">
+        <div class="heart">♡</div>
+        <h1>Antes de que sigas...</h1>
+        <p>
+            Quiero decirte que lo siento mucho.<br>
+            No debi repetir mi error.
+        </p>
+        <button onclick="next()">Quiero verlo</button>
+    </div>
+
+    <div id="second" class="hidden">
+        <h1>No quiero que esto se quede así.</h1>
+        <div class="line"></div>
+        <p>
+            Sé que cometí errores y que mis acciones
+            pudieron hacerte sentir mal.
+            No quiero justificarme ni hacer como
+            si nada hubiera pasado.
+        </p>
+        <button onclick="next2()">Hay algo más...</button>
+    </div>
+
+    <div id="third" class="hidden">
+        <div class="heart">♡</div>
+        <h1>Perdóname.</h1>
+        <p>
+            Quieor que las cosas mejoren entre los dos,
+            no quiero seguir cansandote mas con los dias,
+            quiero que lo nuestro sea algo duradero,
+            En verdad perdon.
+        </p>
+        <button onclick="surprise()">Una última cosa</button>
+    </div>
+
+    <div id="message" class="hidden">
+        <div class="heart">❤️</div>
+        <h1>Gracias por leerme.</h1>
+        <p>
+            No espero que estas palabras arreglen todo.
+            Solo quería que supieras que lo siento
+            y que lo que tenemos significa mucho para mí.
+        </p>
+        <div class="line"></div>
+        <p>Con cariño, para ti.</p>
+    </div>
+
+    <div class="small">Hecho especialmente para ti.</div>
+
+</div>
+
+<script>
+function show(id) {
+    document.querySelectorAll('.container > div').forEach(el => {
+        el.classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function next() {
+    show('second');
+}
+
+function next2() {
+    show('third');
+}
+
+function surprise() {
+    show('message');
+}
+
+// Partículas decorativas
+for (let i = 0; i < 18; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.textContent = '✦';
+    particle.style.left = Math.random() * 100 + 'vw';
+    particle.style.animationDelay = Math.random() * 7 + 's';
+    particle.style.animationDuration = (5 + Math.random() * 7) + 's';
+    particle.style.fontSize = (8 + Math.random() * 12) + 'px';
+    document.body.appendChild(particle);
+}
+</script>
+
+</body>
+</html>
